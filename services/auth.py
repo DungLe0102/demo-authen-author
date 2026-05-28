@@ -90,3 +90,18 @@ def require_role(role: str):
             raise HTTPException(status_code=403, detail="Không đủ quyền truy cập (Yêu cầu quyền: {})".format(role))
         return current_user
     return role_checker
+
+def require_abac(required_department: Optional[str] = None, min_clearance_level: int = 1):
+    def abac_checker(current_user: User = Depends(get_current_user)):
+        if required_department and current_user.department != required_department:
+            raise HTTPException(
+                status_code=403, 
+                detail=f"ABAC: Cần thuộc phòng ban {required_department} để truy cập. Bạn thuộc phòng {current_user.department}."
+            )
+        if current_user.clearance_level < min_clearance_level:
+            raise HTTPException(
+                status_code=403, 
+                detail=f"ABAC: Yêu cầu mức độ bảo mật >= {min_clearance_level}. Mức hiện tại của bạn là {current_user.clearance_level}."
+            )
+        return current_user
+    return abac_checker

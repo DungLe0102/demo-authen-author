@@ -10,6 +10,10 @@ class User(Base):
     hashed_password = Column(String)
     role = Column(String, default="user") # 'admin' or 'user'
     
+    # ABAC fields
+    department = Column(String, default="General") # e.g. IT, HR, Sales
+    clearance_level = Column(Integer, default=1) # e.g. 1 (Low), 2 (Medium), 3 (High)
+    
     # 2FA fields
     two_fa_enabled = Column(Boolean, default=False)
     current_otp = Column(String, nullable=True)

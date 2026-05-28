@@ -24,6 +24,8 @@ def register(user: UserCreate, db: Session = Depends(get_db)):
         email=user.email,
         hashed_password=hashed_password,
         role=user.role,
+        department=user.department,
+        clearance_level=user.clearance_level,
         two_fa_enabled=True
     )
     db.add(new_user)
