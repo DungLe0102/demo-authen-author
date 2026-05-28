@@ -6,7 +6,7 @@ from routes.users import router as users_router
 # Tạo bảng trong DB
 Base.metadata.create_all(bind=engine)
 
-app = FastAPI(title="Basic Auth (1FA & 2FA OTP) + RBAC")
+app = FastAPI(title="MFA & ABAC Authentication API")
 
 app.include_router(auth_router)
 app.include_router(users_router)
